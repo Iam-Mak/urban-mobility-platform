@@ -224,3 +224,19 @@ tfplan
 terraform.tfstate
 terraform.tfstate.*
 *.DS_Store
+
+
+# Local Spark data
+spark/data/raw/
+spark/data/bronze/
+spark/data/silver/
+spark/data/gold/
+
+# Jupyter
+spark/.ipynb_checkpoints/
+
+# Spark logs
+spark/*.log
+
+# Local trash
+spark/.Trash-*/
