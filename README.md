@@ -1,62 +1,60 @@
-# Urban Mobility Data Platform
+# Urban Mobility Analytics Platform
 
-An end-to-end Azure data engineering platform that ingests, transforms, and models real world urban mobility data using Azure Data Factory, Azure Databricks, Azure Data Lake Storage Gen2, PySpark, Delta Lake, SQL, and Terraform.
+An end-to-end Azure Data Engineering project that integrates urban mobility data into a scalable Lakehouse architecture using modern cloud native data engineering practices. The platform demonstrates automated data ingestion, distributed data processing, Infrastructure as Code, and layered data modelling using real world public datasets.
 
-The platform implements a Medallion Architecture (Bronze, Silver, Gold) to deliver scalable, analytics ready datasets for reporting and future data-driven applications.
+The current implementation ingests Dublin Bikes data through Azure Data Factory, stores raw data in Azure Data Lake Storage Gen2, transforms it using Azure Databricks and PySpark, and organizes analytical datasets using a Medallion Architecture (Bronze, Silver, Gold). The solution is designed to support additional transportation datasets as the platform evolves.
 
-## Project Overview
-
-This project demonstrates the design and implementation of a modern Azure Lakehouse, combining infrastructure as code, automated data ingestion, distributed data processing, and layered data modelling. The platform integrates urban mobility datasets into a centralized analytics environment using Azure native services.
 
 ## Architecture
 
 ```text
-        Data Sources
-             │
-             ▼
-   Azure Data Factory
-             │
-             ▼
-Azure Data Lake Storage Gen2
-             │
-             ▼
+        Dublin Bikes API
+               │
+               ▼
+     Azure Data Factory
+               │
+               ▼
+ Azure Data Lake Storage Gen2
+        (Landing Zone)
+               │
+               ▼
  Azure Databricks (PySpark)
-             │
-             ▼
-     Bronze → Silver → Gold
-             │
-             ▼
-        SQL Analytics
+               │
+               ▼
+      Bronze → Silver → Gold
+               │
+               ▼
+        Analytics Layer
 ```
+
+---
 
 ## Engineering Highlights
 
-- Provision cloud infrastructure using Terraform
-- Automate data ingestion with Azure Data Factory
-- Store and manage data in Azure Data Lake Storage Gen2
-- Process and transform data using Azure Databricks and PySpark
-- Implement a Medallion Architecture with Bronze, Silver, and Gold layers
-- Build curated analytical datasets using Delta Lake and SQL
-- Manage source control using Git and GitHub
+- Infrastructure provisioned using Terraform
+- Automated API ingestion with Azure Data Factory
+- Lakehouse implementation using Azure Data Lake Storage Gen2 and Delta Lake
+- Distributed data transformation using Azure Databricks and PySpark
+- Medallion Architecture (Bronze, Silver, Gold)
+- Curated analytical datasets using SQL and Delta Lake
+- Git-based development workflow
+
+---
 
 ## Technology Stack
 
-### Cloud
-- Microsoft Azure
-- Azure Data Factory
-- Azure Databricks
-- Azure Data Lake Storage Gen2
+| Category | Technologies |
+|----------|--------------|
+| Cloud | Microsoft Azure |
+| Orchestration | Azure Data Factory |
+| Storage | Azure Data Lake Storage Gen2 |
+| Processing | Azure Databricks, PySpark |
+| Data Lakehouse | Delta Lake |
+| Query | SQL |
+| Infrastructure | Terraform |
+| Version Control | Git, GitHub |
 
-### Data Engineering
-- PySpark
-- Delta Lake
-- SQL
-- Medallion Architecture
-
-### Infrastructure & DevOps
-- Terraform
-- Git
-- GitHub
+---
 
 ## Repository Structure
 
@@ -70,15 +68,14 @@ databricks/
 docs/
 ```
 
-## Data Sources
+---
 
-Current:
-- Dublin Bikes API (Data.gov.ie)
+## Data Source
 
-Planned:
-- Weather API
-- Additional urban mobility datasets
+- Dublin Bikes API (data.gov.ie)
 
-## Roadmap
+---
 
-Planned enhancements include CI/CD with GitHub Actions, Power BI reporting, additional data sources, monitoring, and advanced analytics to further evolve the platform.
+## Repository Focus
+
+This repository focuses on applying modern Azure Data Engineering practices, including Infrastructure as Code, automated orchestration, scalable data processing, and Lakehouse architecture, while building an extensible analytics platform using real world urban mobility data.

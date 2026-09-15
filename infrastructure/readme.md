@@ -1,40 +1,35 @@
 # Infrastructure
 
-This directory contains the Infrastructure as Code (IaC) for the **Urban Mobility Data Platform**.
-
-The infrastructure is separated into three logical layers based on **responsibility and lifecycle**.
+Infrastructure as Code (IaC) for the **Urban Mobility Data Platform**, organised into logical layers based on responsibility and lifecycle.
 
 ## Architecture
 
-```text
                     Urban Mobility Platform
-                              │
-             ┌────────────────┼────────────────┐
-             │                │                │
-             ▼                ▼                ▼
+
+                             │
+            ┌────────────────┼────────────────┐
+            │                │                │
+            ▼                ▼                ▼
        FOUNDATION       DATA PLATFORM      DATABRICKS
-             │                │                │
-             │                ├── ADF          └── Workspace
-             │                └── RBAC
-             │
-             ├── Resource Group
-             ├── ADLS Gen2
-             ├── landing
-             └── managed
-```
+            │                │                │
+            │                ├── ADF          └── Workspace
+            │                └── RBAC
+            │
+            ├── Resource Group
+            ├── ADLS Gen2
+            ├── landing
+            └── managed
 
 ## Terraform Structure
 
-```text
-terraform/
-├── foundation/
-├── data-platform/
-└── databricks/
-```
+    terraform/
+    ├── foundation/
+    ├── data-platform/
+    └── databricks/
 
 ### Foundation
 
-Persistent Azure infrastructure and storage.
+Persistent Azure infrastructure and storage:
 
 - Resource Group
 - ADLS Gen2
@@ -43,7 +38,7 @@ Persistent Azure infrastructure and storage.
 
 ### Data Platform
 
-Services used to operate data workloads.
+Services supporting data workloads:
 
 - Azure Data Factory
 - Managed Identity
@@ -51,33 +46,30 @@ Services used to operate data workloads.
 
 ### Databricks
 
-Azure Databricks infrastructure.
+Databricks infrastructure and platform configuration:
 
 - Databricks Workspace
+- Unity Catalog
+- Storage Credentials
+- External Locations
+- Jobs and Policies
 
-Databricks platform configuration such as Unity Catalog, External Locations,
-and Jobs/Policies will be introduced in later iterations.
+Databricks configuration is being progressively introduced as the platform evolves.
 
 ## Design Approach
 
-The project separates **persistent** and **ephemeral** infrastructure.
+Infrastructure is separated by **responsibility and lifecycle**. Persistent storage is kept available, while selected Data Platform and Databricks resources can be provisioned or destroyed as required to control development costs.
 
-The Foundation layer is intended to remain available so that persistent data
-can be preserved, while Data Platform and Databricks resources can be created
-and destroyed when needed to control development costs.
-
-The Terraform configurations use separate states and share required values
-through Terraform outputs.
+Each Terraform layer uses a separate state and shares required values through Terraform outputs.
 
 ## Objective
 
-The goal is to build and continuously evolve a **cloud-based Data Platform**
-that supports data engineering workloads while demonstrating:
+Build and continuously evolve a **cloud based Data Platform** demonstrating:
 
 - Infrastructure as Code
-- Security and identity
 - Data platform architecture
+- Security and identity
 - Governance
 - Networking
-- Operations
-- Cost-aware infrastructure
+- CI/CD and operations
+- Cost aware infrastructure
