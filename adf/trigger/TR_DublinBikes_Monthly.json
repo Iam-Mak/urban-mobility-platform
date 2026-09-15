@@ -1,0 +1,25 @@
+{
+	"name": "TR_DublinBikes_Monthly",
+	"properties": {
+		"description": "Triggers monthly ingestion of Dublin Bikes data.",
+		"annotations": [],
+		"runtimeState": "Stopped",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "PL_DublinBikes_API",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Month",
+				"interval": 1,
+				"startTime": "2026-09-01T07:00:00",
+				"timeZone": "GMT Standard Time"
+			}
+		}
+	}
+}
